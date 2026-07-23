@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pre-Class Prep · AI Skills for Business Students</title>
+<style>
+  :root{
+    --bg:#0f1226;
+    --bg2:#151a3a;
+    --card:#1c2246;
+    --card2:#232a5c;
+    --accent:#7c8cff;
+    --accent2:#57e0c8;
+    --accent3:#ffb86b;
+    --text:#eef1ff;
+    --muted:#a6adda;
+    --line:rgba(255,255,255,.10);
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 700px at 15% -10%,#2a306e 0%,transparent 55%),
+               radial-gradient(1000px 600px at 100% 0%,#1c3b5a 0%,transparent 50%),
+               var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* HERO */
+  header.hero{
+    padding:80px 0 60px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .badge{
+    display:inline-block;
+    padding:7px 16px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:rgba(124,140,255,.12);
+    color:var(--accent);
+    font-size:.8rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.6rem);
+    line-height:1.1;
+    font-weight:800;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,#fff,#a9b4ff 60%,#57e0c8);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero p.sub{color:var(--muted);font-size:1.15rem;max-width:640px;margin:18px auto 0}
+  .meta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .chip{
+    display:flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--line);
+    padding:10px 16px;border-radius:12px;font-size:.9rem;color:var(--muted);
+  }
+  .chip b{color:var(--text);font-weight:600}
+
+  /* SECTION */
+  section{padding:52px 0}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+  .sec-num{
+    flex:0 0 auto;width:44px;height:44px;border-radius:12px;
+    display:grid;place-items:center;font-weight:800;font-size:1.15rem;
+    background:linear-gradient(135deg,var(--accent),#5b6bff);color:#fff;
+    box-shadow:0 8px 20px rgba(124,140,255,.4);
+  }
+  .sec-head h2{font-size:1.7rem;font-weight:750}
+  .sec-head p{color:var(--muted);font-size:.95rem}
+
+  /* VIDEO */
+  .video-card{
+    background:linear-gradient(135deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:20px;padding:32px;
+    display:flex;gap:26px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow);
+  }
+  .play{
+    flex:0 0 auto;width:76px;height:76px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent2),#3fb8a6);
+    display:grid;place-items:center;box-shadow:0 10px 26px rgba(87,224,200,.45);
+  }
+  .play svg{width:30px;height:30px;fill:#0f1226;margin-left:4px}
+  .video-card .vt{flex:1;min-width:260px}
+  .video-card h3{font-size:1.25rem;margin-bottom:6px}
+  .video-card .tag{
+    display:inline-block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent3);border:1px solid rgba(255,184,107,.4);border-radius:8px;
+    padding:3px 10px;margin-top:10px;
+  }
+
+  /* CONCEPT GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .concept{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;
+    position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s ease;
+  }
+  .concept::before{
+    content:"";position:absolute;left:0;top:0;height:100%;width:4px;
+    background:linear-gradient(var(--accent),var(--accent2));
+  }
+  .concept:hover{transform:translateY(-4px);border-color:rgba(124,140,255,.5)}
+  .concept .cnum{
+    font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .concept h3{font-size:1.25rem;margin:6px 0 12px}
+  .concept .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);font-weight:700;display:block;margin-top:12px;margin-bottom:3px}
+  .concept p{color:var(--muted);font-size:.94rem}
+  .concept .analogy{color:#d6dbff;font-style:italic}
+
+  /* FLIP QUIZ */
+  .quiz-intro{color:var(--muted);margin-bottom:26px;max-width:720px}
+  .quiz-intro b{color:var(--accent2)}
+  .flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .flip{
+    perspective:1400px;height:230px;cursor:pointer;
+  }
+  .flip-inner{
+    position:relative;width:100%;height:100%;
+    transition:transform .7s cubic-bezier(.22,.61,.36,1);
+    transform-style:preserve-3d;
+  }
+  .flip:hover .flip-inner,.flip:focus-within .flip-inner{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:18px;padding:24px;display:flex;flex-direction:column;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .front{
+    background:linear-gradient(150deg,#242c60,#1a2048);
+  }
+  .front .q-num{
+    font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+  }
+  .front .q-topic{font-size:1.05rem;font-weight:700;margin:4px 0 14px;color:#fff}
+  .front .q-text{color:#dfe3ff;font-size:1rem;flex:1}
+  .front .hint{margin-top:12px;font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .front .hint svg{width:15px;height:15px;fill:var(--accent2)}
+  .back{
+    background:linear-gradient(150deg,#123c3a,#0e2f3f);
+    transform:rotateY(180deg);
+  }
+  .back .a-lbl{
+    font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);
+    display:flex;align-items:center;gap:8px;margin-bottom:10px;
+  }
+  .back .a-lbl svg{width:16px;height:16px;fill:var(--accent2)}
+  .back .a-text{color:#eafff9;font-size:.97rem;flex:1;overflow:auto}
+
+  /* STACK */
+  .stack{display:flex;flex-direction:column;gap:12px}
+  .layer{
+    display:flex;gap:18px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 22px;transition:transform .2s ease,background .2s ease;
+  }
+  .layer:hover{transform:translateX(6px);background:var(--card2)}
+  .layer .lnum{
+    flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    font-weight:800;color:#0f1226;
+  }
+  .layer .lbody b{color:#fff}
+  .layer .lbody span{color:var(--muted)}
+
+  /* PITCH */
+  .pitch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .pitch{
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;
+  }
+  .pitch .ptime{
+    position:absolute;top:20px;right:20px;font-size:.72rem;font-weight:700;
+    color:var(--accent3);border:1px solid rgba(255,184,107,.4);border-radius:8px;padding:3px 10px;
+  }
+  .pitch h3{font-size:1.2rem;margin-bottom:14px;color:#fff;display:flex;align-items:center;gap:10px}
+  .pitch h3 .dot{width:12px;height:12px;border-radius:50%}
+  .pitch ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .pitch li{color:var(--muted);font-size:.93rem;padding-left:22px;position:relative}
+  .pitch li::before{content:"›";position:absolute;left:0;color:var(--accent2);font-weight:800}
+  .tip{
+    margin-top:24px;background:rgba(87,224,200,.09);border:1px solid rgba(87,224,200,.3);
+    border-radius:14px;padding:18px 22px;color:#d6fff5;
+  }
+  .tip b{color:var(--accent2)}
+
+  /* RESOURCES */
+  .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .res{
+    display:flex;gap:16px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .res:hover{border-color:rgba(255,184,107,.5);transform:translateY(-3px)}
+  .res .ric{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;background:rgba(255,184,107,.14)}
+  .res h3{font-size:1.05rem;margin-bottom:5px}
+  .res p{color:var(--muted);font-size:.9rem}
+
+  footer{
+    text-align:center;padding:44px 0 60px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;
+  }
+  footer .big{font-size:1.3rem;color:#fff;font-weight:700;margin-bottom:6px}
+
+  /* progress bar */
+  .progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:99}
+
+  @media(max-width:560px){
+    .flip{height:250px}
+    section{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">Pre-Class Prep Packet</span>
+    <h1>Creating &amp; Using AI Skills<br>for Business Students</h1>
+    <p class="sub">Master 8 core AI building blocks before our first session. Hover the quiz cards to test yourself — no memorizing, just understanding.</p>
+    <div class="meta-row">
+      <div class="chip">⏱ <b>35–45 min</b> total</div>
+      <div class="chip">🎬 <b>15–20 min</b> video</div>
+      <div class="chip">📖 <b>15 min</b> notes</div>
+      <div class="chip">🎤 <b>10 min</b> pitch draft</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- STEP 1: VIDEO -->
+  <section id="video">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div><h2>Watch the Video</h2><p>AI Core Concepts Explained — the 8 building blocks behind every modern AI product.</p></div>
+    </div>
+    <a class="video-card" href="https://www.youtube.com" target="_blank" rel="noopener" style="color:inherit">
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="vt">
+        <h3>AI Core Concepts Explained</h3>
+        <p style="color:var(--muted)">Watch once, then use the notes and quiz cards below to check your understanding. You should be able to explain each concept in your own words.</p>
+        <span class="tag">▶ Watch on YouTube · Video in Mandarin</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- STEP 2: CONCEPTS -->
+  <section id="concepts">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <div><h2>The 8 Core Concepts</h2><p>Plain-terms definition + a business analogy for each.</p></div>
+    </div>
+    <div class="grid" id="conceptGrid"></div>
+  </section>
+
+  <!-- QUIZ FLIP CARDS -->
+  <section id="quiz">
+    <div class="sec-head">
+      <div class="sec-num">✓</div>
+      <div><h2>Check Yourself — Flip Quiz</h2><p>8 questions, 8 answers.</p></div>
+    </div>
+    <p class="quiz-intro">Read each question and answer it out loud <b>before</b> you flip. Then <b>hover your mouse over a card</b> (or tap on mobile) to flip it and reveal the answer. If you can't answer confidently, rewatch that section of the video.</p>
+    <div class="flip-grid" id="flipGrid"></div>
+  </section>
+
+  <!-- HOW THEY FIT -->
+  <section id="stack">
+    <div class="sec-head">
+      <div class="sec-num">🧩</div>
+      <div><h2>How They Fit Together</h2><p>The whole stack in one flow, top to bottom.</p></div>
+    </div>
+    <div class="stack" id="stackList"></div>
+  </section>
+
+  <!-- STEP 3: PITCH -->
+  <section id="pitch">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <div><h2>Prepare Your 1-Minute Pitch</h2><p>A 90-second pitch for the business Skill you want to build. Use this three-part structure.</p></div>
+    </div>
+    <div class="pitch-grid">
+      <div class="pitch">
+        <span class="ptime">~30 sec</span>
+        <h3><span class="dot" style="background:var(--accent)"></span>1. Problem</h3>
+        <ul>
+          <li>What repeatable business task or process is this about?</li>
+          <li>Who currently does it, and how often?</li>
+          <li>What makes it a good Skill candidate — repeatable, rule-based, currently inconsistent?</li>
+        </ul>
+      </div>
+      <div class="pitch">
+        <span class="ptime">~30 sec</span>
+        <h3><span class="dot" style="background:var(--accent3)"></span>2. User Pain Point</h3>
+        <ul>
+          <li>Who feels this pain most — a role, a team, a customer?</li>
+          <li>What does it cost them (time, errors, inconsistency, missed revenue)?</li>
+          <li>What do they do today instead — workaround, manual template, tribal knowledge?</li>
+        </ul>
+      </div>
+      <div class="pitch">
+        <span class="ptime">~30 sec</span>
+        <h3><span class="dot" style="background:var(--accent2)"></span>3. Define Solution</h3>
+        <ul>
+          <li>What would the Skill do, step by step, once triggered?</li>
+          <li>What would a user say to trigger it — your trigger phrases?</li>
+          <li>What does success look like once the Skill exists?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip">💡 <b>Pitch tip:</b> Practice saying it out loud once before class — 60 seconds is shorter than it feels on paper. <b>Cut adjectives before you cut substance.</b></div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources">
+    <div class="sec-head">
+      <div class="sec-num">📚</div>
+      <div><h2>Optional Resources for Later</h2><p>No need to read before class — save these for when you start building.</p></div>
+    </div>
+    <div class="res-grid">
+      <a class="res" href="#" style="color:inherit">
+        <div class="ric">📄</div>
+        <div><h3>The Complete Guide to Building Skills for Claude (PDF)</h3><p>Anthropic's official guide — folder structure, writing SKILL.md, testing, and distribution. The primary reference for the hands-on build.</p></div>
+      </a>
+      <a class="res" href="#" style="color:inherit">
+        <div class="ric">🗒️</div>
+        <div><h3>Skill Building Companion — Notion Page</h3><p>Supplementary examples and templates to browse for inspiration before you scope your own project.</p></div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">See you in class — come ready with your pitch! 🚀</div>
+    <p>Pre-Class Prep Packet · Creating and Using AI Skills for Business Students</p>
+  </div>
+</footer>
+
+<script>
+const concepts = [
+  {n:1,title:"LLM",sub:"Large Language Model",def:"A very large statistical model trained on huge amounts of text that works by continuously predicting the most likely next \"token\" — the core reasoning engine behind Claude, ChatGPT, Gemini, etc.",an:"An extremely well-read analyst who drafts a response one word-fragment at a time, never seeing the finished answer in advance — that's why answers \"stream\" out."},
+  {n:2,title:"Token",sub:"",def:"The smallest unit of text a model actually processes — not the same as a \"word.\" A tokenizer splits text into pieces, converts them to numbers, then converts the output back into text.",an:"A courier that only ships fixed-size boxes — long words get split into two or three boxes; the model never ships a whole word at once."},
+  {n:3,title:"Context",sub:"& Context Window",def:"Everything the model can \"see\" for the current task — your message, prior conversation, system instructions, tool results. The Context Window is the max tokens all of that can add up to.",an:"The stack of papers on your desk for this one meeting — not your filing cabinet. Once the stack is too tall, older papers fall off the desk."},
+  {n:4,title:"Prompt",sub:"User vs. System",def:"The instruction you give the model. A User Prompt is what the end user types. A System Prompt is standing instructions a business sets up ahead of time (persona, tone, rules) that the user never sees.",an:"System Prompt = the employee handbook set by management. User Prompt = the specific customer request that comes in that day."},
+  {n:5,title:"Tool",sub:"",def:"A function the model can call to reach outside its own knowledge — check weather, run code, query a database. The model doesn't run the tool; it outputs a request and the platform runs it and returns the result.",an:"The model is the strategist proposing \"call the weather service\" — the platform (operations team) actually picks up the phone."},
+  {n:6,title:"MCP",sub:"Model Context Protocol",def:"An open standard for connecting tools to AI models, so a tool builder builds one integration instead of a custom one for every AI platform.",an:"The USB-C of AI tools — one standard connector instead of every device needing its own charger."},
+  {n:7,title:"Agent",sub:"",def:"A system that understands a goal, plans multiple steps, decides which tools to call and in what order, and keeps working autonomously until the task is done — not just answering one question.",an:"A chatbot answers the question you ask. An Agent is a project coordinator who takes \"plan my launch\" and sequences the ten sub-tasks itself."},
+  {n:8,title:"Agent Skill",sub:"",def:"A packaged instruction document (a SKILL.md file, optionally with scripts/templates) that tells an Agent exactly how your business wants a recurring task done — steps, rules, output format.",an:"If the Agent is a smart new employee, the Skill is the SOP / training manual that makes their output match how your company wants the job done."}
+];
+
+const quiz = [
+  {n:1,topic:"LLM",q:"Can you explain, in one sentence, why an LLM's answer appears word-by-word instead of all at once?",a:"Because an LLM generates text by predicting one token at a time in sequence — it produces the next fragment, appends it, then predicts again — so the answer streams out piece by piece as it's being built."},
+  {n:2,topic:"Token",q:"Roughly how many tokens make up 750 English words? (Hint: 1 token ≈ 0.75 words.)",a:"About 1,000 tokens. Since 1 token ≈ 0.75 words, 750 words ÷ 0.75 ≈ 1,000 tokens."},
+  {n:3,topic:"Context",q:"If a model 'forgets' something you said 40 messages ago, is that a memory failure or a context problem?",a:"It's a context problem — not a memory failure. The older message scrolled out of the context window, so the model simply can't \"see\" it anymore. The model has no permanent memory of the conversation."},
+  {n:4,topic:"Prompt",q:"In a customer-support bot, would 'always respond in a calm, formal tone' belong in the System Prompt or the User Prompt?",a:"The System Prompt. Tone, persona, and standing rules are set by the business ahead of time and apply to every response — the end user never types them."},
+  {n:5,topic:"Tool",q:"Why can't a model just 'know' today's weather without a tool?",a:"Because its knowledge is frozen from training data and it has no live connection to the outside world. Today's weather is real-time information, so it needs a tool to fetch the current data."},
+  {n:6,topic:"MCP",q:"Does MCP make the model smarter, or does it make tools easier to plug in? (Only one is correct.)",a:"It makes tools easier to plug in. MCP is a standard connector — it doesn't change the model's intelligence; it lets one tool integration work across many AI platforms."},
+  {n:7,topic:"Agent",q:"What's the key difference between a single tool call and an Agent handling a multi-step task?",a:"A single tool call is one action the model requests. An Agent understands a goal, then plans and sequences multiple steps — deciding which tools to call and in what order — and keeps working autonomously until the whole task is done."},
+  {n:8,topic:"Agent Skill",q:"Why is writing a Skill better than re-typing the same detailed instructions into the chat every single time?",a:"A Skill packages the steps, rules, and output format once, so the Agent produces consistent results every time without re-explaining. It's reusable, shareable, and reliable — like an SOP instead of ad-hoc instructions."}
+];
+
+const stack = [
+  {c:"#7c8cff",t:"LLM — the engine",d:"reasons in units of Tokens, working from whatever fits in its Context Window."},
+  {c:"#9b8cff",t:"Prompt (System + User)",d:"tells it what to do and how to behave."},
+  {c:"#57e0c8",t:"Tool + MCP",d:"a Tool reaches outside its own knowledge; MCP is the standard plug that makes tools portable across platforms."},
+  {c:"#ffb86b",t:"Agent",d:"strings all of this together to plan and execute multi-step work on its own."},
+  {c:"#ff8bd0",t:"Agent Skill",d:"the SOP that makes the Agent's work consistent with how your business actually wants it done."}
+];
+
+// render concepts
+document.getElementById('conceptGrid').innerHTML = concepts.map(c=>`
+  <div class="concept">
+    <span class="cnum">Concept ${c.n}</span>
+    <h3>${c.title}${c.sub?` <span style="font-size:.85rem;color:var(--muted);font-weight:500">${c.sub}</span>`:''}</h3>
+    <span class="lbl">In plain terms</span>
+    <p>${c.def}</p>
+    <span class="lbl">Business analogy</span>
+    <p class="analogy">${c.an}</p>
+  </div>`).join('');
+
+// render quiz flip cards
+document.getElementById('flipGrid').innerHTML = quiz.map(q=>`
+  <div class="flip" tabindex="0">
+    <div class="flip-inner">
+      <div class="face front">
+        <span class="q-num">Question ${q.n}</span>
+        <span class="q-topic">${q.topic}</span>
+        <span class="q-text">${q.q}</span>
+        <span class="hint"><svg viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3C7 4 3 8 3 13c0 2.5 1 4.7 2.7 6.3l1.4-1.4C5.8 16.6 5 14.9 5 13c0-3.9 3.1-7 7-7zm7 7c0 3.9-3.1 7-7 7v-3l-4 4 4 4v-3c5 0 9-4 9-9 0-2.5-1-4.7-2.7-6.3l-1.4 1.4C18.2 9.4 19 11.1 19 13z"/></svg>Hover to reveal the answer</span>
+      </div>
+      <div class="face back">
+        <span class="a-lbl"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Answer</span>
+        <span class="a-text">${q.a}</span>
+      </div>
+    </div>
+  </div>`).join('');
+
+// render stack
+document.getElementById('stackList').innerHTML = stack.map((s,i)=>`
+  <div class="layer">
+    <div class="lnum" style="background:${s.c}">${i+1}</div>
+    <div class="lbody"><b>${s.t}</b> <span>${s.d}</span></div>
+  </div>`).join('');
+
+// scroll progress bar
+const bar=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=(window.scrollY/h*100)+'%';
+});
+</script>
+</body>
+</html>
