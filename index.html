@@ -196,6 +196,40 @@
   }
   .tip b{color:var(--accent2)}
 
+  /* TOKEN PLAYGROUND */
+  .playground{
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow);
+  }
+  .pg-intro p{color:var(--muted);margin-bottom:12px;max-width:820px}
+  .pg-intro b{color:var(--text)}
+  .pg-why{color:#d6dbff !important}
+  .pg-btn{
+    display:inline-block;margin-top:8px;padding:13px 26px;border-radius:12px;font-weight:700;
+    color:#0f1226;background:linear-gradient(135deg,var(--accent2),#3fb8a6);
+    box-shadow:0 10px 26px rgba(87,224,200,.4);transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .pg-btn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 14px 32px rgba(87,224,200,.55)}
+  .pg-exp{margin-top:30px}
+  .pg-exp h3{font-size:1.15rem;margin-bottom:16px;color:#fff}
+  .exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .exp{
+    background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    color:var(--muted);font-size:.92rem;position:relative;transition:border-color .2s ease,transform .2s ease;
+  }
+  .exp:hover{border-color:rgba(87,224,200,.45);transform:translateY(-3px)}
+  .exp b{color:#fff}
+  .exp-ico{font-size:1.3rem;display:block;margin-bottom:8px}
+  .exp code{
+    background:rgba(124,140,255,.18);color:#c5ccff;padding:2px 7px;border-radius:6px;
+    font-family:Consolas,Monaco,monospace;font-size:.85em;
+  }
+  .pg-think{
+    margin-top:26px;background:rgba(124,140,255,.10);border:1px solid rgba(124,140,255,.32);
+    border-radius:14px;padding:18px 22px;color:#dfe3ff;
+  }
+  .pg-think b{color:var(--accent)}
+
   /* RESOURCES */
   .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
   .res{
@@ -274,6 +308,34 @@
     </div>
     <p class="quiz-intro">Read each question and answer it out loud <b>before</b> you flip. Then <b>hover your mouse over a card</b> (or tap on mobile) to flip it and reveal the answer. If you can't answer confidently, rewatch that section of the video.</p>
     <div class="flip-grid" id="flipGrid"></div>
+  </section>
+
+  <!-- TOKEN PLAYGROUND PRACTICE -->
+  <section id="practice">
+    <div class="sec-head">
+      <div class="sec-num">🧪</div>
+      <div><h2>Try It Yourself: The Token Playground</h2><p>Five minutes here will teach you more about tokens than any definition.</p></div>
+    </div>
+    <div class="playground">
+      <div class="pg-intro">
+        <p>Concept #2 said a <b>token</b> isn't the same as a <b>word</b> — easy to nod along to, hard to actually <i>feel</i>. This free tool makes it visible: type any text and watch it get split into the exact colored chunks a model actually processes.</p>
+        <p class="pg-why"><b>Why bother?</b> Tokens are the "currency" of AI — they decide what you pay, how much fits in the context window, and even why a model sometimes miscounts letters. Once you <i>see</i> how text gets chopped up, half the mysteries of AI behavior start to make sense.</p>
+        <a class="pg-btn" href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">Open the OpenAI Tokenizer ↗</a>
+      </div>
+
+      <div class="pg-exp">
+        <h3>Try these mini-experiments</h3>
+        <div class="exp-grid">
+          <div class="exp"><span class="exp-ico">🍓</span><b>Word ≠ token.</b> Type <code>strawberry</code> — one token or several pieces? Now try <code>cat</code>. Why is a short common word cheaper than a long rare one?</div>
+          <div class="exp"><span class="exp-ico">📏</span><b>Test the ~0.75 rule.</b> Paste a ~100-word paragraph and check the count. Does it land near 130–140 tokens like "1 token ≈ 0.75 words" predicts?</div>
+          <div class="exp"><span class="exp-ico">🔤</span><b>Spaces &amp; capitals matter.</b> Compare <code>OpenAI</code> vs <code>open ai</code> vs <code>OPENAI</code>. The token count and IDs change — the model sees these as different inputs.</div>
+          <div class="exp"><span class="exp-ico">🔢</span><b>Numbers get weird.</b> Type <code>1234567890</code>. Digits often split in surprising ways — a clue to why models sometimes fumble arithmetic.</div>
+          <div class="exp"><span class="exp-ico">🌏</span><b>Other languages cost more.</b> Type a sentence in English, then Chinese or emoji 🎉. Which uses more tokens? This is why non-English prompts hit limits faster.</div>
+        </div>
+      </div>
+
+      <div class="pg-think">💭 <b>Ask yourself as you play:</b> If a model charges by the token and only "remembers" what fits in its token budget, how would that change the way you'd write a prompt for a real business task?</div>
+    </div>
   </section>
 
   <!-- HOW THEY FIT -->
